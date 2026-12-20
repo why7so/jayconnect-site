@@ -281,6 +281,9 @@
         margin-bottom: 24px;
       }
       .btn-trial {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
         height: 60px;
         padding: 0 6px 0 24px;
         border-radius: 999px;
@@ -292,15 +295,32 @@
         display: inline-flex;
         align-items: center;
         gap: 18px;
-        transition: background-color 150ms ease, transform 120ms ease;
+        transition: color 180ms ease, transform 120ms ease;
       }
-      .btn-trial:hover {
-        background-color: var(--green-pill-hover);
+      .btn-trial::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: #080908;
+        clip-path: polygon(0 0, 0 25%, 0 50%, 0 75%, 0 100%, 0 100%, 0 0);
+        transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+      .btn-trial:hover,
+      .btn-trial:focus-visible {
+        color: #fff;
+      }
+      .btn-trial:hover::before,
+      .btn-trial:focus-visible::before {
+        clip-path: polygon(70% 0, 92.5% 25%, 100% 50%, 92.5% 75%, 70% 100%, 0 100%, 0 0);
       }
       .btn-trial:active {
         transform: scale(0.98);
       }
       .btn-trial .arrow-disc {
+        position: relative;
+        z-index: 1;
         width: 36px;
         height: 36px;
         border-radius: 50%;
@@ -311,10 +331,14 @@
         justify-content: center;
       }
       .btn-trial .arrow-disc svg {
-        transition: transform 150ms ease;
+        transition: transform 150ms ease, color 180ms ease, background-color 180ms ease;
       }
       .btn-trial:hover .arrow-disc svg {
         transform: translate(2px, -2px);
+      }
+      .btn-trial:hover .arrow-disc {
+        background-color: #f4f4f2;
+        color: #080908;
       }
       .btn-tariffs {
         height: 60px;
