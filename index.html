@@ -1,628 +1,1571 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Jay Connect — VPN с управлением в Telegram, безлимит от 199 ₽</title>
-<meta name="description" content="Jay Connect (Джей Коннект) — быстрый VPN (ВПН) с управлением в Telegram: безлимитный трафик и скорость, 3 устройства в подписке, оплата СБП или USDT. Первые 3 дня бесплатно." />
-<meta name="keywords" content="jay connect, jay vpn, джей коннект, vpn, впн, vpn в telegram, впн телеграм, купить vpn, vpn для россии, обход блокировок, белые списки, vless reality, hysteria2" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-<meta name="theme-color" content="#071009" />
-<link rel="canonical" href="https://jayconnect.net/" />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/jay.png" />
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Jay Connect — VPN с управлением в Telegram. Безлимитный трафик, 3 устройства, оплата СБП или USDT. Первые 3 дня бесплатно.">
+    <meta name="theme-color" content="#131313">
+    <link rel="canonical" href="https://jayconnect.net/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jayconnect.net/">
+    <meta property="og:site_name" content="Jay Connect">
+    <meta property="og:title" content="Jay Connect — VPN с управлением в Telegram">
+    <meta property="og:description" content="Безлимитный трафик, 3 устройства, первые 3 дня бесплатно.">
+    <meta property="og:image" content="https://jayconnect.net/assets/og.png">
+    <meta property="og:locale" content="ru_RU">
+    <title>Jay Connect — VPN с управлением в Telegram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-page: #131313;
+        --bg-nav: #111111;
+        --bg-hero-top: #171a17;
+        --bg-hover: #181818;
+        --ink-primary: #f4f4f2;
+        --ink-white: #ffffff;
+        --ink-muted: #9ca39b;
+        --ink-dark-btn: #8a938b;
+        --ink-footer: #aab0a7;
+        --green-strip: #56bd4f;
+        --green-pill: #52ba4c;
+        --green-pill-hover: #61c75a;
+        --green-disc: #428c3f;
+        --green-mark: #4f9b4c;
+        --green-plus: #6aa95f;
+        --green-footer: #609b5d;
+        --card-face: #202020;
+        --card-border: #2c2b2b;
+        --price-border: #333333;
+        --btn-secondary: #242424;
+        --btn-pay: #252525;
+        --status-green: #57b64a;
+        --status-ink: #173a16;
+        --phone-edge: #4a4a4a;
+        --phone-muted: #777777;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-page);
+        color: var(--ink-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      body {
+        background-color: var(--bg-page);
+        color: var(--ink-primary);
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+        color: inherit;
+      }
+      .container {
+        max-width: 1230px;
+        margin: 0 auto;
+        padding-left: 30px;
+        padding-right: 30px;
+      }
+      /* Announcement Strip */
+      .announcement-strip {
+        width: 100%;
+        background-color: var(--green-strip);
+        padding: 10px 16px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        color: var(--status-ink);
+      }
+      .announcement-strip a {
+        color: var(--status-ink);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .announcement-strip a:hover {
+        text-decoration: underline;
+      }
+      /* Navigation Bar */
+      .navbar {
+        background-color: var(--bg-nav);
+        height: 70px;
+        padding: 0 94px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .jay-logo {
+        display: block;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 auto;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .hero-mark .jay-logo {
+        width: 52px;
+        height: 52px;
+        margin: 0 auto;
+        border-radius: 13px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        line-height: 24px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+        color: var(--ink-primary);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--ink-muted);
+        transition: color 150ms ease;
+      }
+      .nav-links a:hover {
+        color: var(--ink-primary);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .btn-support {
+        height: 40px;
+        padding: 0 20px;
+        border-radius: 999px;
+        border: 1px solid var(--price-border);
+        font-size: 13px;
+        line-height: 18px;
+        font-weight: 500;
+        color: var(--ink-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+      .btn-support:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--phone-edge);
+      }
+      .btn-open-bot {
+        height: 46px;
+        padding: 0 8px 0 20px;
+        border-radius: 999px;
+        background-color: var(--bg-nav);
+        border: 1px solid var(--card-border);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--ink-white);
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+      .btn-open-bot:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--phone-edge);
+      }
+      .btn-open-bot .disc {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: var(--green-strip);
+        color: var(--bg-nav);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 150ms ease;
+      }
+      .btn-open-bot:hover .disc svg {
+        transform: translate(1.5px, -1.5px);
+      }
+      /* Hero Section — Minimalist Centered */
+      .hero {
+        background: linear-gradient(180deg, var(--bg-hero-top) 0%, var(--bg-page) 65%, var(--bg-nav) 100%);
+        padding-top: 136px;
+        padding-bottom: 120px;
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .hero-text {
+        width: 100%;
+        max-width: 680px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .hero-mark {
+        margin-bottom: 40px;
+        opacity: 0;
+        animation: fadeIn 300ms ease forwards;
+      }
+      .hero-headline {
+        font-size: 64px;
+        line-height: 67px;
+        font-weight: 500;
+        letter-spacing: -1.9px;
+        color: var(--ink-primary);
+        margin-bottom: 28px;
+      }
+      .hero-line-wrap {
+        display: block;
+        overflow: hidden;
+      }
+      .hero-line {
+        display: block;
+        transform: translateY(24px);
+        opacity: 0;
+        animation: riseUncover 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .hero-line-2 {
+        animation-delay: 90ms;
+      }
+      .hero-copy-wrap {
+        opacity: 0;
+        transform: translateY(8px);
+        animation: fadeRise 450ms ease 300ms forwards;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+      .hero-copy {
+        max-width: 540px;
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 400;
+        color: var(--ink-muted);
+        margin: 0 auto 40px;
+      }
+      .hero-pills {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .btn-trial {
+        height: 60px;
+        padding: 0 6px 0 24px;
+        border-radius: 999px;
+        background-color: var(--green-pill);
+        color: var(--ink-white);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        transition: background-color 150ms ease, transform 120ms ease;
+      }
+      .btn-trial:hover {
+        background-color: var(--green-pill-hover);
+      }
+      .btn-trial:active {
+        transform: scale(0.98);
+      }
+      .btn-trial .arrow-disc {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--green-disc);
+        color: var(--ink-white);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-trial .arrow-disc svg {
+        transition: transform 150ms ease;
+      }
+      .btn-trial:hover .arrow-disc svg {
+        transform: translate(2px, -2px);
+      }
+      .btn-tariffs {
+        height: 60px;
+        padding: 0 26px;
+        border-radius: 999px;
+        background-color: var(--btn-secondary);
+        border: 1px solid var(--card-border);
+        color: var(--ink-white);
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+      .btn-tariffs:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--phone-edge);
+      }
+      .hero-note {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-muted);
+      }
+      /* Section Headings */
+      .section-heading {
+        font-size: 48px;
+        line-height: 52px;
+        font-weight: 500;
+        letter-spacing: -1.2px;
+        color: var(--ink-primary);
+        text-align: center;
+      }
+      .section-sub {
+        font-size: 16px;
+        line-height: 23px;
+        color: var(--ink-muted);
+        text-align: center;
+        max-width: 620px;
+        margin: 16px auto 0;
+      }
+      /* How It Works / Bento */
+      .how-section {
+        padding-top: 160px;
+      }
+      .bento-grid {
+        margin-top: 64px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .bento-card {
+        background-color: var(--card-face);
+        border: 1px solid var(--card-border);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 470px;
+        overflow: hidden;
+        transition: background-color 200ms ease;
+      }
+      .bento-card:hover {
+        background-color: var(--bg-hover);
+      }
+      .bento-card.lower-pair {
+        min-height: 490px;
+      }
+      .bento-card h3 {
+        font-size: 28px;
+        line-height: 32px;
+        font-weight: 500;
+        letter-spacing: -0.56px;
+        color: var(--ink-primary);
+        margin-bottom: 16px;
+      }
+      .bento-card h3 .muted {
+        color: var(--ink-muted);
+        display: block;
+      }
+      .bento-card p {
+        font-size: 15px;
+        line-height: 21px;
+        color: var(--ink-muted);
+        max-width: 380px;
+      }
+      .plus-disc {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--green-plus);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        flex-shrink: 0;
+        transition: transform 220ms ease;
+      }
+      .bento-card:hover .plus-disc {
+        transform: rotate(90deg);
+      }
+      .bento-full {
+        grid-column: 1 / -1;
+        min-height: 590px;
+        background: linear-gradient(135deg, #275f23 0%, #123711 52%, #111111 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+      }
+      .bento-full:hover {
+        background: linear-gradient(135deg, #275f23 0%, #123711 52%, #111111 100%);
+      }
+      .bento-full-content {
+        position: relative;
+        z-index: 2;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      .bento-full-content h3 {
+        font-size: 48px;
+        line-height: 52px;
+        letter-spacing: -1.2px;
+        margin-bottom: 20px;
+      }
+      .bento-full-content p {
+        font-size: 16px;
+        line-height: 23px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .bento-full .plus-disc {
+        position: absolute;
+        right: 32px;
+        bottom: 32px;
+        z-index: 2;
+      }
+      .cutout-cubes {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 56%;
+        height: 100%;
+        object-fit: contain;
+        object-position: left center;
+        pointer-events: none;
+        z-index: 1;
+        will-change: transform;
+      }
+      .cutout-ribbon {
+        position: absolute;
+        right: -20px;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 340px;
+        width: auto;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 1;
+      }
+      /* Pricing Section */
+      .pricing-section {
+        padding-top: 180px;
+      }
+      .pricing-grid {
+        margin-top: 64px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .price-card {
+        background-color: var(--bg-nav);
+        border: 1px solid var(--price-border);
+        border-radius: 24px;
+        padding: 30px;
+        min-height: 430px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+      }
+      .plan-name {
+        font-size: 16px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--ink-primary);
+      }
+      .plan-sub {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--ink-muted);
+        margin-top: 4px;
+      }
+      .plan-price-row {
+        margin-top: 30px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .plan-price {
+        font-size: 32px;
+        line-height: 36px;
+        font-weight: 500;
+        letter-spacing: -0.64px;
+        color: var(--ink-white);
+      }
+      .plan-period {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+      .plan-included-title {
+        margin-top: 24px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-primary);
+        margin-bottom: 14px;
+      }
+      .plan-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .plan-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        line-height: 19px;
+        color: var(--ink-muted);
+      }
+      .check-disc {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background-color: var(--status-green);
+        color: var(--bg-nav);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .btn-pay {
+        margin-top: auto;
+        align-self: flex-start;
+        height: 52px;
+        padding: 0 36px;
+        border-radius: 999px;
+        background-color: var(--btn-pay);
+        color: var(--phone-muted);
+        font-size: 14px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Advantages Grid */
+      .advantages-grid {
+        margin-top: 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+      .adv-tile {
+        background-color: var(--card-face);
+        border: 1px solid var(--card-border);
+        border-radius: 28px;
+        padding: 28px;
+        min-height: 180px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .adv-disc {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: var(--green-strip);
+        color: var(--bg-nav);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .adv-caption {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--ink-primary);
+      }
+      /* FAQ Section */
+      .faq-section {
+        padding-top: 150px;
+        padding-bottom: 200px;
+      }
+      .faq-list {
+        max-width: 860px;
+        margin: 56px auto 0;
+      }
+      .faq-item {
+        border-top: 1px solid var(--price-border);
+      }
+      .faq-item:last-child {
+        border-bottom: 1px solid var(--price-border);
+      }
+      .faq-trigger {
+        width: 100%;
+        padding: 28px 16px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        text-align: left;
+        transition: background-color 150ms ease;
+      }
+      .faq-trigger:hover {
+        background-color: var(--bg-hover);
+      }
+      .faq-question {
+        font-size: 16px;
+        line-height: 23px;
+        font-weight: 500;
+        color: var(--ink-primary);
+      }
+      .faq-plus {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--green-plus);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 200ms ease;
+      }
+      .faq-item.open .faq-plus {
+        transform: rotate(45deg);
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 250ms ease, padding 250ms ease;
+        padding: 0 16px;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--ink-muted);
+      }
+      .faq-item.open .faq-answer {
+        max-height: 160px;
+        padding: 0 16px 24px;
+      }
+      /* Closing Banner — Minimalist Centered */
+      .closing-banner {
+        width: 100%;
+        min-height: 460px;
+        background: linear-gradient(180deg, #2a6f24 0%, #123711 55%, #1a1a1a 100%);
+        padding: 112px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .banner-heading {
+        font-size: 48px;
+        line-height: 52px;
+        font-weight: 500;
+        letter-spacing: -1.2px;
+        color: var(--ink-primary);
+      }
+      .banner-copy {
+        margin-top: 20px;
+        max-width: 520px;
+        font-size: 16px;
+        line-height: 23px;
+        color: var(--ink-muted);
+      }
+      .banner-cta {
+        margin-top: 40px;
+      }
+      /* Footer */
+      .footer {
+        background-color: var(--bg-nav);
+        padding: 96px 0 64px;
+      }
+      .footer-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 96px;
+      }
+      .footer-desc {
+        margin-top: 24px;
+        max-width: 300px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-muted);
+      }
+      .footer-links-col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .footer-links-col a {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-footer);
+        transition: color 150ms ease;
+      }
+      .footer-links-col a:hover {
+        color: var(--ink-primary);
+      }
+      .footer-support-link {
+        margin-top: 14px;
+        color: var(--ink-primary) !important;
+        font-weight: 500;
+      }
+      .footer-bottom {
+        margin-top: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .footer-bot-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ink-primary);
+      }
+      .footer-bot-disc {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: var(--green-footer);
+        color: var(--bg-nav);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .footer-copy {
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--ink-dark-btn);
+      }
+      /* Scroll Reveal Classes */
+      .reveal-card {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-price {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-price.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .adv-disc {
+        transform: scale(0.8);
+        opacity: 0;
+        transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+      }
+      .adv-tile.is-visible .adv-disc {
+        transform: scale(1);
+        opacity: 1;
+      }
+      .adv-caption {
+        opacity: 0;
+        transition: opacity 300ms ease 140ms;
+      }
+      .adv-tile.is-visible .adv-caption {
+        opacity: 1;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes riseUncover {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeRise {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      /* Responsive Breakpoints */
+      @media (max-width: 1180px) {
+        .navbar {
+          padding: 0 32px;
+        }
+        .cutout-ribbon {
+          right: 16px;
+        }
+      }
+      @media (max-width: 960px) {
+        .container {
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding-top: 96px;
+          padding-bottom: 88px;
+        }
+        .hero-headline {
+          font-size: 48px;
+          line-height: 52px;
+        }
+        .how-section,
+        .pricing-section,
+        .faq-section {
+          padding-top: 96px;
+        }
+        .faq-section {
+          padding-bottom: 96px;
+        }
+        .section-heading,
+        .banner-heading,
+        .bento-full-content h3 {
+          font-size: 36px;
+          line-height: 42px;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .bento-full {
+          min-height: 520px;
+        }
+        .cutout-cubes {
+          width: 80%;
+          opacity: 0.55;
+        }
+        .cutout-ribbon {
+          height: 220px;
+          opacity: 0.6;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-top {
+          flex-direction: column;
+          gap: 40px;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        .navbar {
+          padding: 0 16px;
+        }
+        .btn-support {
+          display: none;
+        }
+        .hero-headline {
+          font-size: 38px;
+          line-height: 42px;
+        }
+        .section-heading,
+        .banner-heading,
+        .bento-full-content h3 {
+          font-size: 30px;
+          line-height: 36px;
+        }
+        .hero-pills {
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+          max-width: 320px;
+        }
+        .btn-trial,
+        .btn-tariffs {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .btn-tariffs {
+          justify-content: center;
+        }
+        .bento-card {
+          padding: 24px;
+          border-radius: 22px;
+          min-height: 380px;
+        }
+        .advantages-grid {
+          grid-template-columns: 1fr;
+        }
+        .adv-tile {
+          min-height: 140px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          align-items: flex-start;
+          margin-top: 64px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 150ms !important;
+        }
+        .hero-mark,
+        .hero-line,
+        .hero-copy-wrap,
+        .reveal-card,
+        .reveal-price,
+        .adv-disc,
+        .adv-caption {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
 
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://jayconnect.net/" />
-<meta property="og:site_name" content="Jay Connect" />
-<meta property="og:title" content="Jay Connect — VPN с управлением в Telegram" />
-<meta property="og:description" content="Безлимитный трафик и скорость, 3 устройства в подписке, оплата СБП или USDT. Первые 3 дня бесплатно, дальше от 199 ₽ в месяц." />
-<meta property="og:image" content="https://jayconnect.net/assets/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Jay Connect — VPN с управлением в Telegram" />
-<meta property="og:locale" content="ru_RU" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Jay Connect — VPN с управлением в Telegram" />
-<meta name="twitter:description" content="Безлимитный трафик, 3 устройства, первые 3 дня бесплатно." />
-<meta name="twitter:image" content="https://jayconnect.net/assets/og.png" />
+      /* Card refresh: quieter surfaces and a single green feature statement. */
+      .bento-card:not(.bento-full) {
+        min-height: 286px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 22px;
+        background: linear-gradient(145deg, #1d201d, #171917 72%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+        transition: transform 220ms ease, border-color 220ms ease,
+          background-color 220ms ease, box-shadow 220ms ease;
+      }
+      .bento-card:not(.bento-full):hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.17);
+        background: linear-gradient(145deg, #222622, #191c19 72%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 18px 38px rgba(0, 0, 0, 0.24);
+      }
+      .bento-card.lower-pair { min-height: 252px; }
+      .bento-card:not(.bento-full) h3 {
+        font-size: 25px;
+        line-height: 1.18;
+        letter-spacing: -0.65px;
+      }
+      .bento-card:not(.bento-full) p { color: #a4aaa2; }
+      .bento-card:not(.bento-full) .plus-disc {
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #aeb5ac;
+      }
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=27" />
-</head>
-<body>
+      .price-card {
+        min-height: 460px;
+        padding: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 22px;
+        background: linear-gradient(155deg, #1b1e1b, #141614 75%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+        transition: transform 220ms ease, border-color 220ms ease,
+          box-shadow 220ms ease;
+      }
+      .price-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.19);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07),
+          0 20px 42px rgba(0, 0, 0, 0.28);
+      }
+      .plan-name { color: #c5cbc2; font-weight: 600; }
+      .plan-price-row {
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .plan-price { font-size: 36px; font-weight: 600; }
+      .plan-included-title { color: #e7ebe4; }
+      .btn-pay {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.045);
+        color: #f3f4f1;
+        transition: background-color 180ms ease, border-color 180ms ease,
+          color 180ms ease, transform 180ms ease;
+      }
+      .btn-pay:hover {
+        transform: translateY(-1px);
+        border-color: var(--green-pill);
+        background: var(--green-pill);
+        color: #111711;
+      }
 
-<!-- логотип-сойка описан один раз, дальше подключается через <use> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="jay" viewBox="0 0 512 512">
-    <path pathLength="1" d="M222.0 430.1Q222.0 430.1 207.5 430.1Q193.0 430.1 191.9 428.6Q190.7 427.0 190.7 419.5Q190.7 412.0 191.3 410.5Q191.9 409.0 194.5 408.4Q197.0 407.7 213.0 407.2Q229.0 406.7 237.0 405.2Q245.0 403.7 253.5 400.2Q262.0 396.7 272.0 390.2Q282.0 383.8 292.3 373.4Q302.7 363.0 308.2 355.0Q313.7 347.0 317.2 340.0Q320.7 333.0 323.2 325.5Q325.7 318.0 328.8 300.5Q331.9 283.0 335.4 275.0Q338.9 267.0 341.9 263.0Q344.8 259.0 359.4 245.4Q374.0 231.8 375.3 229.9Q376.7 228.0 377.2 226.0Q377.7 224.0 374.4 216.6Q371.0 209.2 367.0 205.3Q363.0 201.3 358.5 198.8Q354.0 196.3 349.5 194.8Q345.0 193.3 322.0 192.3Q299.0 191.3 288.0 189.2Q277.0 187.1 271.0 185.1Q265.0 183.1 258.0 179.6Q251.0 176.1 243.9 171.1Q236.9 166.0 230.4 159.5Q223.9 153.0 219.9 147.5Q215.9 142.0 213.9 138.0Q211.9 134.0 211.9 133.5Q212.0 132.9 213.0 132.9Q214.0 132.9 217.5 134.8Q221.0 136.7 228.0 139.2Q235.0 141.7 238.5 142.7Q242.0 143.7 243.3 143.3Q244.6 143.0 244.6 142.5Q244.6 142.0 237.8 135.5Q230.9 129.0 226.4 121.5Q221.9 114.0 218.9 103.5Q215.9 93.0 215.9 87.2Q216.0 81.4 224.0 88.0Q232.0 94.7 243.5 102.2Q255.0 109.7 279.5 122.2Q304.0 134.7 323.5 143.8Q343.0 152.9 348.5 156.4Q354.0 159.9 362.0 167.4Q370.0 174.9 373.6 179.9Q377.1 185.0 379.1 189.0Q381.1 193.0 383.1 199.0Q385.1 205.0 385.7 209.5Q386.3 214.0 387.2 215.9Q388.0 217.8 406.0 226.4Q424.0 234.9 426.8 236.9Q429.6 239.0 414.8 241.2Q400.0 243.3 393.5 244.8Q387.0 246.3 383.0 248.3Q379.0 250.3 373.0 255.3Q367.0 260.2 363.7 264.6Q360.3 269.0 356.8 276.5Q353.3 284.0 350.7 300.0Q348.1 316.0 344.1 329.0Q340.1 342.0 336.1 350.0Q332.1 358.0 327.6 365.0Q323.1 372.0 318.6 377.6Q314.0 383.1 306.6 390.6Q299.1 398.0 292.1 403.6Q285.0 409.1 273.5 415.1Q262.0 421.1 252.5 424.1Q243.0 427.1 232.5 428.6Q222.0 430.1 222.0 430.1Z" />
-    <path pathLength="1" d="M304.0 296.1Q304.0 296.1 299.5 295.6Q295.0 295.1 284.5 292.2Q274.0 289.3 264.5 287.8Q255.0 286.3 246.5 286.3Q238.0 286.3 236.5 285.8Q235.0 285.3 184.0 285.3Q133.0 285.3 131.5 284.8Q130.0 284.3 117.0 284.2Q104.0 284.1 100.0 282.6Q96.0 281.1 91.4 277.1Q86.8 273.0 84.4 269.5Q81.9 266.0 81.4 263.5Q80.9 261.0 156.0 260.8Q231.0 260.7 233.3 258.3Q235.7 256.0 239.7 250.0Q243.7 244.0 248.7 233.0Q253.7 222.0 256.7 211.5Q259.7 201.0 259.8 199.0Q259.9 197.0 260.4 196.0Q261.0 194.9 262.5 194.9Q264.0 194.9 268.5 197.4Q273.0 199.9 278.5 205.4Q284.0 210.9 289.1 217.9Q294.1 225.0 298.6 234.0Q303.1 243.0 305.1 249.5Q307.1 256.0 308.2 262.0Q309.3 268.0 309.2 278.0Q309.1 288.0 307.6 291.5Q306.1 295.0 305.0 295.6Q304.0 296.1 304.0 296.1Z" />
-    <path pathLength="1" d="M341.0 231.1Q341.0 231.1 337.5 231.1Q334.0 231.1 331.4 228.6Q328.9 226.0 328.8 223.5Q328.7 221.0 329.3 219.5Q329.9 218.0 332.9 215.9Q336.0 213.9 338.0 213.9Q340.0 213.9 342.0 214.9Q344.0 215.9 345.6 218.4Q347.1 221.0 346.6 224.0Q346.1 227.0 343.6 229.1Q341.0 231.1 341.0 231.1Z" />
-    <path pathLength="1" d="M273.0 334.1Q273.0 334.1 198.0 334.2Q123.0 334.3 118.0 333.2Q113.0 332.1 108.4 329.1Q103.9 326.0 100.9 322.5Q97.9 319.0 96.1 314.5Q94.4 310.0 168.7 309.9Q243.0 309.7 244.0 310.2Q245.0 310.7 249.0 310.7Q253.0 310.7 257.0 312.3Q261.0 313.9 264.0 316.4Q267.0 318.9 269.6 322.9Q272.1 327.0 272.6 330.5Q273.0 334.1 273.0 334.1Z" />
-    <path pathLength="1" d="M195.0 384.1Q195.0 384.1 174.0 384.2Q153.0 384.3 150.0 383.7Q147.0 383.1 142.5 380.6Q138.0 378.1 134.5 374.6Q131.0 371.1 128.9 368.1Q126.9 365.0 126.4 362.5Q125.9 360.0 129.0 359.4Q132.0 358.7 154.5 358.7Q177.0 358.7 185.0 359.8Q193.0 360.9 195.6 362.9Q198.1 365.0 199.7 368.5Q201.3 372.0 201.2 376.5Q201.1 381.0 200.1 382.1Q199.0 383.1 197.0 383.6Q195.0 384.1 195.0 384.1Z" />
-  </symbol>
-</svg>
+      .adv-tile {
+        min-height: 160px;
+        padding: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 20px;
+        background: linear-gradient(145deg, #1b1e1b, #151715 78%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+        transition: transform 220ms ease, border-color 220ms ease;
+      }
+      .adv-tile:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+      .adv-disc { width: 42px; height: 42px; }
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="#top" aria-label="Jay Connect — на главную">
-      <span class="logo-word">Jay <span>Connect</span></span>
-    </a>
-
-    <nav class="nav-links">
-      <a href="#pricing">Тарифы</a>
-      <a href="#features">Возможности</a>
-      <a href="#connect">Подключение</a>
-      <a href="#apps">Устройства</a>
-      <a href="#faq">Вопросы</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a class="btn btn-ghost btn-sm" href="https://t.me/jayconnect_support" target="_blank" rel="noopener">Поддержка</a>
-      <a class="btn btn-light btn-sm" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-        Открыть бота
-        <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      @media (max-width: 960px) {
+        .bento-card:not(.bento-full) { min-height: 240px; }
+        .bento-card.lower-pair { min-height: 220px; }
+        .price-card { min-height: 0; }
+      }
+      @media (max-width: 600px) {
+        .bento-card:not(.bento-full) {
+          min-height: 220px;
+          padding: 24px;
+        }
+        .bento-card.lower-pair { min-height: 220px; }
+        .adv-tile { min-height: 140px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Announcement Strip -->
+    <div class="announcement-strip">
+      <a href="https://t.me/jayconnectbot" target="_blank" rel="noopener">🎉 Мы в Telegram! Подключайтесь →</a>
+    </div>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="top">
+      <a href="#top" class="brand">
+        <img class="jay-logo" src="assets/jay.png" width="32" height="32" alt="Логотип Jay Connect">
+        <span>Jay Connect</span>
       </a>
-    </div>
-
-    <button class="nav-burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span></button>
-  </div>
-
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#pricing">Тарифы</a>
-    <a href="#features">Возможности</a>
-    <a href="#connect">Подключение</a>
-    <a href="#apps">Устройства</a>
-    <a href="#faq">Вопросы</a>
-    <a href="https://t.me/jayconnect_support" target="_blank" rel="noopener">Поддержка</a>
-    <a href="https://t.me/jayconnectbot" target="_blank" rel="noopener">Открыть бота</a>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- ================= первый экран ================= -->
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <svg class="logo-mark hero-mark draw" viewBox="0 0 512 512" aria-hidden="true">
-      <path pathLength="1" d="M222.0 430.1Q222.0 430.1 207.5 430.1Q193.0 430.1 191.9 428.6Q190.7 427.0 190.7 419.5Q190.7 412.0 191.3 410.5Q191.9 409.0 194.5 408.4Q197.0 407.7 213.0 407.2Q229.0 406.7 237.0 405.2Q245.0 403.7 253.5 400.2Q262.0 396.7 272.0 390.2Q282.0 383.8 292.3 373.4Q302.7 363.0 308.2 355.0Q313.7 347.0 317.2 340.0Q320.7 333.0 323.2 325.5Q325.7 318.0 328.8 300.5Q331.9 283.0 335.4 275.0Q338.9 267.0 341.9 263.0Q344.8 259.0 359.4 245.4Q374.0 231.8 375.3 229.9Q376.7 228.0 377.2 226.0Q377.7 224.0 374.4 216.6Q371.0 209.2 367.0 205.3Q363.0 201.3 358.5 198.8Q354.0 196.3 349.5 194.8Q345.0 193.3 322.0 192.3Q299.0 191.3 288.0 189.2Q277.0 187.1 271.0 185.1Q265.0 183.1 258.0 179.6Q251.0 176.1 243.9 171.1Q236.9 166.0 230.4 159.5Q223.9 153.0 219.9 147.5Q215.9 142.0 213.9 138.0Q211.9 134.0 211.9 133.5Q212.0 132.9 213.0 132.9Q214.0 132.9 217.5 134.8Q221.0 136.7 228.0 139.2Q235.0 141.7 238.5 142.7Q242.0 143.7 243.3 143.3Q244.6 143.0 244.6 142.5Q244.6 142.0 237.8 135.5Q230.9 129.0 226.4 121.5Q221.9 114.0 218.9 103.5Q215.9 93.0 215.9 87.2Q216.0 81.4 224.0 88.0Q232.0 94.7 243.5 102.2Q255.0 109.7 279.5 122.2Q304.0 134.7 323.5 143.8Q343.0 152.9 348.5 156.4Q354.0 159.9 362.0 167.4Q370.0 174.9 373.6 179.9Q377.1 185.0 379.1 189.0Q381.1 193.0 383.1 199.0Q385.1 205.0 385.7 209.5Q386.3 214.0 387.2 215.9Q388.0 217.8 406.0 226.4Q424.0 234.9 426.8 236.9Q429.6 239.0 414.8 241.2Q400.0 243.3 393.5 244.8Q387.0 246.3 383.0 248.3Q379.0 250.3 373.0 255.3Q367.0 260.2 363.7 264.6Q360.3 269.0 356.8 276.5Q353.3 284.0 350.7 300.0Q348.1 316.0 344.1 329.0Q340.1 342.0 336.1 350.0Q332.1 358.0 327.6 365.0Q323.1 372.0 318.6 377.6Q314.0 383.1 306.6 390.6Q299.1 398.0 292.1 403.6Q285.0 409.1 273.5 415.1Q262.0 421.1 252.5 424.1Q243.0 427.1 232.5 428.6Q222.0 430.1 222.0 430.1Z" />
-      <path pathLength="1" d="M304.0 296.1Q304.0 296.1 299.5 295.6Q295.0 295.1 284.5 292.2Q274.0 289.3 264.5 287.8Q255.0 286.3 246.5 286.3Q238.0 286.3 236.5 285.8Q235.0 285.3 184.0 285.3Q133.0 285.3 131.5 284.8Q130.0 284.3 117.0 284.2Q104.0 284.1 100.0 282.6Q96.0 281.1 91.4 277.1Q86.8 273.0 84.4 269.5Q81.9 266.0 81.4 263.5Q80.9 261.0 156.0 260.8Q231.0 260.7 233.3 258.3Q235.7 256.0 239.7 250.0Q243.7 244.0 248.7 233.0Q253.7 222.0 256.7 211.5Q259.7 201.0 259.8 199.0Q259.9 197.0 260.4 196.0Q261.0 194.9 262.5 194.9Q264.0 194.9 268.5 197.4Q273.0 199.9 278.5 205.4Q284.0 210.9 289.1 217.9Q294.1 225.0 298.6 234.0Q303.1 243.0 305.1 249.5Q307.1 256.0 308.2 262.0Q309.3 268.0 309.2 278.0Q309.1 288.0 307.6 291.5Q306.1 295.0 305.0 295.6Q304.0 296.1 304.0 296.1Z" />
-      <path pathLength="1" d="M341.0 231.1Q341.0 231.1 337.5 231.1Q334.0 231.1 331.4 228.6Q328.9 226.0 328.8 223.5Q328.7 221.0 329.3 219.5Q329.9 218.0 332.9 215.9Q336.0 213.9 338.0 213.9Q340.0 213.9 342.0 214.9Q344.0 215.9 345.6 218.4Q347.1 221.0 346.6 224.0Q346.1 227.0 343.6 229.1Q341.0 231.1 341.0 231.1Z" />
-      <path pathLength="1" d="M273.0 334.1Q273.0 334.1 198.0 334.2Q123.0 334.3 118.0 333.2Q113.0 332.1 108.4 329.1Q103.9 326.0 100.9 322.5Q97.9 319.0 96.1 314.5Q94.4 310.0 168.7 309.9Q243.0 309.7 244.0 310.2Q245.0 310.7 249.0 310.7Q253.0 310.7 257.0 312.3Q261.0 313.9 264.0 316.4Q267.0 318.9 269.6 322.9Q272.1 327.0 272.6 330.5Q273.0 334.1 273.0 334.1Z" />
-      <path pathLength="1" d="M195.0 384.1Q195.0 384.1 174.0 384.2Q153.0 384.3 150.0 383.7Q147.0 383.1 142.5 380.6Q138.0 378.1 134.5 374.6Q131.0 371.1 128.9 368.1Q126.9 365.0 126.4 362.5Q125.9 360.0 129.0 359.4Q132.0 358.7 154.5 358.7Q177.0 358.7 185.0 359.8Q193.0 360.9 195.6 362.9Q198.1 365.0 199.7 368.5Q201.3 372.0 201.2 376.5Q201.1 381.0 200.1 382.1Q199.0 383.1 197.0 383.6Q195.0 384.1 195.0 384.1Z" />
-        </svg>
-
-        <h1>Простые тарифы.<br />Быстрый VPN.</h1>
-
-        <p class="hero-lead">
-          Jay Connect — VPN (ВПН) с управлением прямо в Telegram: подписка, оплата и
-          подключение в одном боте. Скорость, локации и протоколы одинаковые на всех
-          тарифах, платите только за срок.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-light btn-lg" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-            Попробовать бесплатно
-            <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#pricing">Смотреть тарифы</a>
-        </div>
-
-        <p class="hero-note">Первые 3 дня выдаются автоматически, карта для этого не нужна.</p>
-      </div>
-
-      <div class="phone-wrap reveal">
-        <div class="phone" id="phone">
-          <!-- кнопки на гранях: слева переключатель и громкость, справа питание -->
-          <span class="phone-side l1" aria-hidden="true"></span>
-          <span class="phone-side l2" aria-hidden="true"></span>
-          <span class="phone-side l3" aria-hidden="true"></span>
-          <span class="phone-side r" aria-hidden="true"></span>
-          <span class="phone-island" aria-hidden="true"></span>
-          <div class="phone-screen">
-            <!-- настоящий экран мини-приложения: assets/app-screen.png собран из
-                 скриншота, обрезаны системная строка iOS и полоска Home -->
-            <img class="phone-shot" src="assets/app-screen.png" width="600" height="1179"
-                 alt="Мини-приложение Jay Connect в Telegram: баланс, устройства и активная подписка" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= тарифы ================= -->
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="pill">Тарифы</span>
-        <h2>Платите за срок, <span class="accent">а не за функции</span></h2>
-        <p>Подписка не продлевается сама: платёж каждый раз подтверждаете вы.</p>
-      </div>
-
-      <div class="plans">
-        <article class="card plan reveal">
-          <div class="plan-name">1 месяц</div>
-          <div class="plan-sub">Попробовать без обязательств</div>
-          <div class="plan-price"><span class="num">199 ₽</span><span class="per">/ 30 дней</span></div>
-          <a class="btn btn-ghost with-arr" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-            Оформить
-            <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <div class="plan-lead">Что входит:</div>
-          <ul class="plan-list">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Безлимитный трафик и скорость</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>3 устройства одновременно</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Все локации и протоколы</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Поддержка в Telegram</li>
-          </ul>
-        </article>
-
-        <article class="card plan reveal" style="--d:50ms">
-          <div class="plan-name">3 месяца</div>
-          <div class="plan-sub">Баланс срока и цены</div>
-          <div class="plan-price"><span class="num">499 ₽</span><span class="per">/ 90 дней</span></div>
-          <a class="btn btn-ghost with-arr" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-            Оформить
-            <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <div class="plan-lead">Всё из месячного тарифа, плюс:</div>
-          <ul class="plan-list">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Около 166 ₽ в месяц</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Продление одной кнопкой</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Оплата с внутреннего баланса</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Промокоды и реферальные бонусы</li>
-          </ul>
-        </article>
-
-        <article class="card plan reveal" style="--d:100ms">
-          <div class="plan-name">12 месяцев</div>
-          <div class="plan-sub">Лучшая цена за месяц</div>
-          <div class="plan-price"><span class="num">1499 ₽</span><span class="per">/ 365 дней</span></div>
-          <a class="btn btn-ghost with-arr" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-            Оформить
-            <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-          <div class="plan-lead">Всё из месячного тарифа, плюс:</div>
-          <ul class="plan-list">
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Около 125 ₽ в месяц</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Цена зафиксирована на год</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ни одного напоминания об оплате</li>
-            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Приоритет в поддержке</li>
-          </ul>
-        </article>
-      </div>
-
-      <p class="plans-note reveal">Дополнительное устройство сверх трёх — 40 ₽. Оплата в рублях через СБП или в USDT.</p>
-    </div>
-  </section>
-
-  <!-- ================= возможности ================= -->
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="pill">Возможности</span>
-        <h2>Что входит <span class="accent">в подписку</span></h2>
-        <p>Один тариф — весь сервис. Разница между планами только в сроке доступа.</p>
-      </div>
-
-      <div class="features">
-        <article class="card feature reveal">
-          <div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/></svg></div>
-          <h3>Приватность</h3>
-          <ul class="ticks">
-            <li>историю посещённых сайтов не собираем</li>
-            <li>трафик маскируется под обычный HTTPS</li>
-            <li>реквизиты карт до нас не доходят</li>
-          </ul>
-        </article>
-
-        <article class="card feature reveal" style="--d:50ms">
-          <div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/></svg></div>
-          <h3>Скорость</h3>
-          <ul class="ticks">
-            <li>трафик без лимита по гигабайтам</li>
-            <li>скорость не режем ни на одном тарифе</li>
-            <li>VLESS Reality и Hysteria2 на выбор клиента</li>
-          </ul>
-        </article>
-
-        <article class="card feature reveal" style="--d:100ms">
-          <div class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><rect x="14" y="9" width="8" height="11" rx="2"/><path d="M6 18h6"/></svg></div>
-          <h3>Удобство</h3>
-          <ul class="ticks">
-            <li>3 устройства по одной ссылке-подписке</li>
-            <li>бот и мини-приложение вместо кабинета с паролями</li>
-            <li>оплата в рублях через СБП или в USDT</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= подключение ================= -->
-  <section class="section" id="connect">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="pill">Подключение</span>
-        <h2>Три шага, дальше <span class="accent">можно забыть</span></h2>
-        <p>Ни анкет, ни подтверждений почты, ни ручной установки конфигов.</p>
-      </div>
-
-      <div class="steps">
-          <article class="step reveal">
-            <div class="num">01</div>
-            <div>
-              <h3>Запустить бота</h3>
-              <p>При первом запуске бот выдаёт 3 дня доступа и ссылку-подписку тем же сообщением.</p>
-            </div>
-          </article>
-          <article class="step reveal" style="--d:50ms">
-            <div class="num">02</div>
-            <div>
-              <h3>Поставить приложение</h3>
-              <p>Happ для iPhone, Android, Windows и Mac. Ссылка добавляется нажатием прямо из чата.</p>
-            </div>
-          </article>
-          <article class="step reveal" style="--d:100ms">
-            <div class="num">03</div>
-            <div>
-              <h3>Включить</h3>
-              <p>Дальше только продление, когда сами захотите. Бот напомнит за три дня до конца.</p>
-            </div>
-          </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= устройства ================= -->
-  <section class="section" id="apps">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="pill">Устройства</span>
-        <h2>Для всех ваших <span class="accent">устройств</span></h2>
-        <p>Подписка одна, устройства любые: ссылка добавляется в клиент за одно нажатие.</p>
-      </div>
-
-      <div class="card devices reveal">
-        <div class="apps">
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.5h2"/></svg>iPhone и iPad</span>
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7z"/><path d="M8 10 6.5 6M16 10l1.5-4"/></svg>Android</span>
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 10.5 5v6.5H3zM12.5 4.7 21 3v8.5h-8.5zM3 13.5h7.5V20L3 18.5zM12.5 13.5H21V21l-8.5-1.6z"/></svg>Windows</span>
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M2 20h20"/></svg>macOS</span>
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2.5 0 3.5 2 3.5 4.5 0 2 2.5 4 3 6.5.5 2.5-1 6-6.5 6s-7-3.5-6.5-6c.5-2.5 3-4.5 3-6.5C8.5 5 9.5 3 12 3z"/></svg>Linux</span>
-          <span class="app-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>Android TV</span>
-        </div>
-
-        <p class="apps-note">
-          Рекомендуем <a href="https://happ.su" target="_blank" rel="noopener">Happ</a> — он показывает остаток
-          подписки прямо в приложении. Подойдёт любой клиент, который умеет читать ссылку-подписку:
-          v2rayNG, Streisand, Shadowrocket, Hiddify.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= вопросы ================= -->
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="head reveal">
-        <span class="pill">FAQ</span>
-        <h2>Ответы на вопросы,<br /><span class="accent">которые задают чаще всего</span></h2>
-      </div>
-
-      <div class="faq reveal">
-        <div class="qa">
-          <button class="qa-q" type="button">Как получить бесплатные три дня?<i></i></button>
-          <div class="qa-a"><div><p>Запустить бота @jayconnectbot. Доступ выдаётся автоматически при первом запуске, вместе со ссылкой-подпиской. Платёжные данные не спрашиваем.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Есть ли ограничения по трафику и скорости?<i></i></button>
-          <div class="qa-a"><div><p>Нет. Трафик не лимитирован, скорость мы не режем: она зависит от вашего канала и текущей загрузки сервера.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Сколько устройств можно подключить?<i></i></button>
-          <div class="qa-a"><div><p>Три одновременно. Ссылка-подписка одна и та же, её просто добавляют в каждое приложение. Если нужно больше, дополнительное место стоит 40 ₽ и действует, пока активна подписка.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Чем платить?<i></i></button>
-          <div class="qa-a"><div><p>Рублями через СБП или криптовалютой в USDT. Можно пополнить внутренний баланс и списывать с него подписку и устройства. Реквизиты карт до нас не доходят: платежи обрабатывают провайдеры.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Что будет, если провайдер начнёт блокировать?<i></i></button>
-          <div class="qa-a"><div><p>Протоколы с маскировкой рассчитаны как раз на это: трафик не отличается от обычного HTTPS. Если в конкретной сети что-то не работает, напишите в поддержку, подберём другую конфигурацию.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Поможет ли VPN, если интернет ограничен «белыми списками»?<i></i></button>
-          <div class="qa-a"><div><p>На данный момент мы не имеем доступных способов обхода блокировок, но мы уже решаем эту задачу.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Какие данные вы храните?<i></i></button>
-          <div class="qa-a"><div><p>Идентификатор Telegram-аккаунта, срок подписки, баланс и историю платежей. Историю посещённых сайтов мы не собираем. Подробнее — в <a href="https://app.jayconnect.net/privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Можно ли поделиться подпиской с семьёй?<i></i></button>
-          <div class="qa-a"><div><p>Да, в этом и смысл трёх устройств: ссылку можно добавить на телефоны и компьютеры близких. Если мест не хватает, докупите дополнительные по 40 ₽.</p></div></div>
-        </div>
-
-        <div class="qa">
-          <button class="qa-q" type="button">Куда писать, если что-то сломалось?<i></i></button>
-          <div class="qa-a"><div><p>В поддержку: <a href="https://t.me/jayconnect_support" target="_blank" rel="noopener">@jayconnect_support</a>. Отвечаем в Telegram, обычно хватает пары сообщений.</p></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= финальный блок ================= -->
-  <section class="cta-section">
-    <div class="wrap">
-      <div class="cta-panel reveal">
-      <span class="pill">Начать</span>
-      <h2>Три дня, чтобы проверить<br />всё самому</h2>
-      <p class="lead">Без карты и регистрации. Не подойдёт — просто не продлевайте, ничего списываться не будет.</p>
-      <div class="hero-actions">
-        <a class="btn btn-light btn-lg" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-          Открыть бота
-          <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <ul class="nav-links">
+        <li><a href="#pricing">Тарифы</a></li>
+        <li><a href="#how-it-works">Возможности</a></li>
+        <li><a href="#how-it-works">Подключение</a></li>
+        <li><a href="#advantages">Устройства</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="https://t.me/jayconnect_support" class="btn-support" target="_blank" rel="noopener">Поддержка</a>
+        <a href="https://t.me/jayconnectbot" class="btn-open-bot" target="_blank" rel="noopener">
+          <span>Открыть бота</span>
+          <span class="disc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
         </a>
-        <a class="btn btn-ghost btn-lg" href="https://app.jayconnect.net" target="_blank" rel="noopener">Личный кабинет</a>
       </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Действие в зоне большого пальца: только на телефонах и только после
-     того, как кнопка первого экрана уехала вверх. -->
-<div class="mobile-bar" id="mobile-bar">
-  <span class="txt">3 дня бесплатно</span>
-  <a class="btn btn-light btn-sm" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">
-    Открыть бота
-    <span class="arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-</div>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-panel">
-      <div class="footer-top">
-        <div class="footer-about">
-          <a class="logo" href="#top">
-            <svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><use href="#jay" /></svg>
-            <span class="logo-word">Jay <span>Connect</span></span>
-          </a>
-          <p>VPN с управлением в Telegram. Безлимитный трафик, три устройства в подписке и поддержка, которая отвечает.</p>
-          <div class="socials">
-            <a href="https://t.me/jayconnectbot" target="_blank" rel="noopener" aria-label="Телеграм-бот">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M21.9 4.3 18.9 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.3 13.1 2.8 11.7c-1-.3-1-1 .2-1.5l17.5-6.7c.8-.3 1.5.2 1.4 1.3z"/></svg>
-            </a>
-            <a href="https://t.me/jayconnect_support" target="_blank" rel="noopener" aria-label="Поддержка">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8 8 0 0 1-8.5 8 9 9 0 0 1-3.4-.6L4 20.5l1.4-4.2A8 8 0 0 1 12.5 3.5a8 8 0 0 1 8.5 8z"/></svg>
-            </a>
+    </nav>
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <h1 class="hero-headline">
+              <span class="hero-line-wrap"><span class="hero-line">Простые тарифы.</span></span>
+              <span class="hero-line-wrap"><span class="hero-line hero-line-2">Быстрый VPN.</span></span>
+            </h1>
+            <div class="hero-copy-wrap">
+              <p class="hero-copy">
+                Jay Connect — VPN с управлением прямо в Telegram: подписка, оплата и подключение в одном боте. Безлимитный трафик, 3 устройства и все доступные локации.
+              </p>
+              <div class="hero-pills">
+                <a href="https://t.me/jayconnectbot" class="btn-trial" target="_blank" rel="noopener">
+                  <span>Попробовать бесплатно</span>
+                  <span class="arrow-disc">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </span>
+                </a>
+                <a href="#pricing" class="btn-tariffs">Смотреть тарифы</a>
+              </div>
+              <p class="hero-note">Первые 3 дня бесплатно — карта не нужна.</p>
+            </div>
           </div>
         </div>
-
-        <div class="footer-col">
-          <h4>Сайт</h4>
-          <a href="#pricing">Тарифы</a>
-          <a href="#features">Возможности</a>
-          <a href="#connect">Подключение</a>
-          <a href="#faq">Вопросы</a>
+      </div>
+    </header>
+    <main>
+      <!-- How It Works -->
+      <section class="how-section container" id="how-it-works">
+        <h2 class="section-heading">Как это работает</h2>
+        <div class="bento-grid">
+          <article class="bento-card reveal-card">
+            <div>
+              <h3>Всё в одном боте</h3>
+              <p>Оформляйте подписку, оплачивайте и управляйте подключением прямо в Telegram.</p>
+            </div>
+            <div class="plus-disc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </article>
+          <article class="bento-card reveal-card">
+            <div>
+              <h3>Быстрый старт</h3>
+              <p>Начните пользоваться за минуту: откройте бота и следуйте инструкции.</p>
+            </div>
+            <div class="plus-disc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </article>
+          <article class="bento-card bento-full reveal-card" id="bento-full-card">
+            <img src="https://tryjuice.ai/api/photos/1c9958ab-6990-4f37-b39f-4c83e2a08c76/0.webp" data-img="0" alt="Изометрические зелёные кубы и геометрические фигуры" class="cutout-cubes" id="parallax-cubes">
+            <img src="https://tryjuice.ai/api/photos/1c9958ab-6990-4f37-b39f-4c83e2a08c76/1.webp" data-img="1" alt="Зелёная геометрическая лента в форме бумажного журавлика" class="cutout-ribbon">
+            <div class="bento-full-content">
+              <h3>VPN, который всегда под рукой</h3>
+              <p>Управляйте подпиской, оплатой и устройствами в Telegram. Подключение VPN настраивается по инструкции в боте.</p>
+            </div>
+            <div class="plus-disc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </article>
+          <article class="bento-card lower-pair reveal-card">
+            <div>
+              <h3>Понятные тарифы <span class="muted">без скрытых условий</span></h3>
+              <p>От 199 ₽ за 30 дней. Без автопродления: вы сами выбираете срок и подтверждаете оплату.</p>
+            </div>
+            <div class="plus-disc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </article>
+          <article class="bento-card lower-pair reveal-card">
+            <div>
+              <h3>Удобное <span class="muted">управление</span></h3>
+              <p>Баланс, подключённые устройства и статус подписки — в одном месте, в пару нажатий.</p>
+            </div>
+            <div class="plus-disc" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </article>
         </div>
-
-        <div class="footer-col">
-          <h4>Сервис</h4>
-          <a href="https://t.me/jayconnectbot" target="_blank" rel="noopener">Телеграм-бот</a>
-          <a href="https://app.jayconnect.net" target="_blank" rel="noopener">Личный кабинет</a>
-          <a href="https://t.me/jayconnect_support" target="_blank" rel="noopener">Поддержка</a>
+      </section>
+      <!-- Pricing Section -->
+      <section class="pricing-section container" id="pricing">
+        <h2 class="section-heading">Простые тарифы. Быстрый VPN.</h2>
+        <p class="section-sub">Выберите удобный срок. Первые 3 дня бесплатно, дальше — от 199 ₽ за 30 дней. Оплата через СБП или USDT, без автопродления. Дополнительное устройство — 40 ₽.</p>
+        <div class="pricing-grid">
+          <article class="price-card reveal-price">
+            <div class="plan-name">3 дня</div>
+            <div class="plan-sub">Бесплатный период</div>
+            <div class="plan-price-row">
+              <span class="plan-price">0 ₽</span>
+              <span class="plan-period">для знакомства</span>
+            </div>
+            <div class="plan-included-title">Что входит:</div>
+            <ul class="plan-list">
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Доступ к VPN и всем локациям
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                До 3 устройств одновременно
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Без автопродления
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Поддержка в Telegram
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Без карты и оплаты
+              </li>
+            </ul>
+            <a class="btn-pay" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">Открыть бота</a>
+          </article>
+          <article class="price-card reveal-price">
+            <div class="plan-name">1 месяц</div>
+            <div class="plan-sub">Для регулярного использования</div>
+            <div class="plan-price-row">
+              <span class="plan-price">199 ₽</span>
+              <span class="plan-period">за 30 дней</span>
+            </div>
+            <div class="plan-included-title">Что входит:</div>
+            <ul class="plan-list">
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Безлимитный трафик и скорость
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                До 3 устройств одновременно
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Все локации и протоколы
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Поддержка в Telegram
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Все локации и протоколы
+              </li>
+            </ul>
+            <a class="btn-pay" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">Открыть бота</a>
+          </article>
+          <article class="price-card reveal-price">
+            <div class="plan-name">3 месяца</div>
+            <div class="plan-sub">Баланс срока и цены</div>
+            <div class="plan-price-row">
+              <span class="plan-price">499 ₽</span>
+              <span class="plan-period">за 90 дней</span>
+            </div>
+            <div class="plan-included-title">Что входит:</div>
+            <ul class="plan-list">
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Около 166 ₽ в месяц
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                До 3 устройств одновременно
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Продление одной кнопкой
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Поддержка в Telegram
+              </li>
+              <li>
+                <span class="check-disc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg></span>
+                Оплата с внутреннего баланса и бонусы
+              </li>
+            </ul>
+            <a class="btn-pay" href="https://t.me/jayconnectbot" target="_blank" rel="noopener">Открыть бота</a>
+          </article>
         </div>
-
-        <div class="footer-col">
-          <h4>Документы</h4>
-          <a href="https://app.jayconnect.net/terms.html" target="_blank" rel="noopener">Условия использования</a>
-          <a href="https://app.jayconnect.net/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+        <!-- Advantages 2x2 Grid -->
+        <div class="advantages-grid" id="advantages">
+          <div class="adv-tile">
+            <div class="adv-disc">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+            </div>
+            <div class="adv-caption">Стабильное соединение</div>
+          </div>
+          <div class="adv-tile">
+            <div class="adv-disc">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="adv-caption">Быстрые серверы</div>
+          </div>
+          <div class="adv-tile">
+            <div class="adv-disc">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="adv-caption">3 устройства одновременно</div>
+          </div>
+          <div class="adv-tile">
+            <div class="adv-disc">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div class="adv-caption">Все доступные протоколы</div>
+          </div>
+        </div>
+      </section>
+      <!-- FAQ Section -->
+      <section class="faq-section container" id="faq">
+        <h2 class="section-heading">Частые вопросы</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Что такое Jay Connect?</span>
+              <span class="faq-plus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">Jay Connect — VPN-сервис с управлением подпиской и устройствами через Telegram-бота.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Как быстро можно подключиться?</span>
+              <span class="faq-plus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">Откройте бота, активируйте бесплатный период и следуйте инструкции по подключению.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Нужно ли устанавливать приложение?</span>
+              <span class="faq-plus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">Подпиской и устройствами можно управлять в Telegram. Для подключения установите VPN-клиент, рекомендованный в инструкции бота.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Чем отличаются тарифы?</span>
+              <span class="faq-plus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">Скорость, локации и протоколы одинаковы. Меняется только срок доступа и цена.</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Сколько устройств можно подключить одновременно?</span>
+              <span class="faq-plus">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-answer">До 3 устройств одновременно, в том числе в бесплатный период.</div>
+          </div>
+        </div>
+      </section>
+      <!-- Closing Banner -->
+      <section class="closing-banner" id="bot">
+        <h2 class="banner-heading">Подключитесь за минуту</h2>
+        <p class="banner-copy">Откройте бота, выберите срок подписки и настройте подключение по инструкции.</p>
+        <div class="banner-cta">
+          <a href="https://t.me/jayconnectbot" class="btn-trial" target="_blank" rel="noopener">
+            <span>Попробовать бесплатно</span>
+            <span class="arrow-disc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="#top" class="brand">
+              <img class="jay-logo" src="assets/jay.png" width="32" height="32" alt="">
+              <span>Jay Connect</span>
+            </a>
+            <p class="footer-desc">VPN-сервис с управлением через Telegram-бота.</p>
+          </div>
+          <div class="footer-links-col">
+            <a href="#pricing">Тарифы</a>
+            <a href="#how-it-works">Возможности</a>
+            <a href="#how-it-works">Подключение</a>
+            <a href="#advantages">Устройства</a>
+            <a href="#faq">Вопросы</a>
+            <a href="https://t.me/jayconnect_support" class="footer-support-link" target="_blank" rel="noopener">Поддержка</a>
+            <a href="https://app.jayconnect.net/terms.html" target="_blank" rel="noopener">Условия использования</a>
+            <a href="https://app.jayconnect.net/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+            <a href="https://app.jayconnect.net" target="_blank" rel="noopener">Личный кабинет</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <a href="https://t.me/jayconnectbot" class="footer-bot-link" target="_blank" rel="noopener">
+            <span class="footer-bot-disc">
+              <svg width="16" height="14" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+                <path d="M3 5L14 11L25 5" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5 11.5L14 16.5L23 11.5" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8 18L14 21.5L20 18" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Открыть бота</span>
+          </a>
+          <div class="footer-copy">© 2026 Jay Connect. Все права защищены.</div>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="year">2026</span> Jay Connect</span>
-        <span>Сервис предназначен для защиты соединения и приватности пользователя.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Микроразметка Schema.org. Вопросы и ответы сгенерированы из самого блока
-     FAQ (assets/make-jsonld.py), поэтому текст на странице и в разметке
-     совпадает — за расхождение поисковики наказывают. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://jayconnect.net/#organization",
-      "name": "Jay Connect",
-      "alternateName": [
-        "Джей Коннект",
-        "Jay VPN",
-        "Jay Connect VPN"
-      ],
-      "url": "https://jayconnect.net/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://jayconnect.net/assets/jay.png",
-        "width": 512,
-        "height": 512
-      },
-      "image": "https://jayconnect.net/assets/og.png",
-      "description": "VPN-сервис с управлением через Telegram-бот: безлимитный трафик, три устройства в подписке, оплата в рублях или USDT.",
-      "sameAs": [
-        "https://t.me/jayconnectbot",
-        "https://t.me/jayconnect_support"
-      ],
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "url": "https://t.me/jayconnect_support",
-          "availableLanguage": [
-            "Russian"
-          ]
+    </footer>
+    <script>
+      (function() {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // FAQ Accordion
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+        faqTriggers.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            item.classList.toggle('open', !isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        });
+        if (prefersReduced) return;
+        // IntersectionObserver for Bento cards, Pricing cards, and Advantages
+        const observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.classList.contains('bento-grid')) {
+              const cards = el.querySelectorAll('.reveal-card');
+              cards.forEach(function(card, idx) {
+                setTimeout(function() {
+                  card.classList.add('is-visible');
+                }, idx * 80);
+              });
+              observer.unobserve(el);
+              return;
+            }
+            if (el.classList.contains('pricing-grid')) {
+              const cards = el.querySelectorAll('.reveal-price');
+              cards.forEach(function(card, idx) {
+                setTimeout(function() {
+                  card.classList.add('is-visible');
+                }, idx * 70);
+              });
+              observer.unobserve(el);
+              return;
+            }
+            if (el.classList.contains('advantages-grid')) {
+              const tiles = el.querySelectorAll('.adv-tile');
+              tiles.forEach(function(tile, idx) {
+                setTimeout(function() {
+                  tile.classList.add('is-visible');
+                }, idx * 60);
+              });
+              observer.unobserve(el);
+            }
+          });
+        }, {
+          threshold: 0.15
+        });
+        const bentoGrid = document.querySelector('.bento-grid');
+        const pricingGrid = document.querySelector('.pricing-grid');
+        const advGrid = document.querySelector('.advantages-grid');
+        if (bentoGrid) observer.observe(bentoGrid);
+        if (pricingGrid) observer.observe(pricingGrid);
+        if (advGrid) observer.observe(advGrid);
+        // Subtle 85% scroll-speed parallax on cube cluster inside full-width card
+        const fullCard = document.getElementById('bento-full-card');
+        const cubes = document.getElementById('parallax-cubes');
+        if (fullCard && cubes) {
+          let ticking = false;
+          window.addEventListener('scroll', function() {
+            if (!ticking) {
+              window.requestAnimationFrame(function() {
+                const rect = fullCard.getBoundingClientRect();
+                const vh = window.innerHeight;
+                if (rect.bottom > 0 && rect.top < vh) {
+                  const offset = (rect.top - vh * 0.5) * 0.15;
+                  cubes.style.transform = 'translateY(' + offset.toFixed(1) + 'px)';
+                }
+                ticking = false;
+              });
+              ticking = true;
+            }
+          }, {
+            passive: true
+          });
         }
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://jayconnect.net/#website",
-      "url": "https://jayconnect.net/",
-      "name": "Jay Connect",
-      "inLanguage": "ru-RU",
-      "publisher": {
-        "@id": "https://jayconnect.net/#organization"
-      }
-    },
-    {
-      "@type": "Product",
-      "@id": "https://jayconnect.net/#subscription",
-      "name": "Подписка Jay Connect VPN",
-      "description": "Доступ к VPN Jay Connect: безлимитный трафик и скорость, три устройства по одной ссылке-подписке, протоколы VLESS Reality и Hysteria2, управление через Telegram.",
-      "image": "https://jayconnect.net/assets/og.png",
-      "brand": {
-        "@id": "https://jayconnect.net/#organization"
-      },
-      "category": "VPN",
-      "offers": {
-        "@type": "AggregateOffer",
-        "priceCurrency": "RUB",
-        "lowPrice": "199",
-        "highPrice": "1499",
-        "offerCount": 3,
-        "availability": "https://schema.org/InStock",
-        "url": "https://jayconnect.net/#pricing",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "1 месяц",
-            "price": "199",
-            "priceCurrency": "RUB",
-            "url": "https://jayconnect.net/#pricing",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "3 месяца",
-            "price": "499",
-            "priceCurrency": "RUB",
-            "url": "https://jayconnect.net/#pricing",
-            "availability": "https://schema.org/InStock"
-          },
-          {
-            "@type": "Offer",
-            "name": "12 месяцев",
-            "price": "1499",
-            "priceCurrency": "RUB",
-            "url": "https://jayconnect.net/#pricing",
-            "availability": "https://schema.org/InStock"
-          }
-        ]
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://jayconnect.net/#faq",
-      "isPartOf": {
-        "@id": "https://jayconnect.net/#website"
-      },
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Как получить бесплатные три дня?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Запустить бота @jayconnectbot. Доступ выдаётся автоматически при первом запуске, вместе со ссылкой-подпиской. Платёжные данные не спрашиваем."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Есть ли ограничения по трафику и скорости?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Нет. Трафик не лимитирован, скорость мы не режем: она зависит от вашего канала и текущей загрузки сервера."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Сколько устройств можно подключить?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Три одновременно. Ссылка-подписка одна и та же, её просто добавляют в каждое приложение. Если нужно больше, дополнительное место стоит 40 ₽ и действует, пока активна подписка."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Чем платить?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Рублями через СБП или криптовалютой в USDT. Можно пополнить внутренний баланс и списывать с него подписку и устройства. Реквизиты карт до нас не доходят: платежи обрабатывают провайдеры."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что будет, если провайдер начнёт блокировать?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Протоколы с маскировкой рассчитаны как раз на это: трафик не отличается от обычного HTTPS. Если в конкретной сети что-то не работает, напишите в поддержку, подберём другую конфигурацию."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Поможет ли VPN, если интернет ограничен «белыми списками»?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "На данный момент мы не имеем доступных способов обхода блокировок, но мы уже решаем эту задачу."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Какие данные вы храните?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Идентификатор Telegram-аккаунта, срок подписки, баланс и историю платежей. Историю посещённых сайтов мы не собираем. Подробнее — в политике конфиденциальности."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Можно ли поделиться подпиской с семьёй?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Да, в этом и смысл трёх устройств: ссылку можно добавить на телефоны и компьютеры близких. Если мест не хватает, докупите дополнительные по 40 ₽."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Куда писать, если что-то сломалось?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "В поддержку: @jayconnect_support. Отвечаем в Telegram, обычно хватает пары сообщений."
-          }
-        }
-      ]
-    }
-  ]
-}
-</script>
-
-<script src="main.js?v=4"></script>
-</body>
+      })();
+    </script>
+  </body>
 </html>
